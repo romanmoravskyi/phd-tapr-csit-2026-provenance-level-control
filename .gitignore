@@ -1,0 +1,15 @@
+# Java
+target/
+dependency-reduced-pom.xml
+
+# .NET
+bin/
+obj/
+TestResult*/
+
+# IDE
+.idea/
+.vs/
+.vscode/
+*.iml
+*.user

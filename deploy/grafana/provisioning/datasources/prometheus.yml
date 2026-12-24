@@ -1,0 +1,15 @@
+apiVersion: 1
+
+# The panels of the dashboard refer to two data source ids. Both are the same Prometheus.
+datasources:
+  - name: Prometheus
+    uid: cf0uetl3bd4owd
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+  - name: Prometheus (second id)
+    uid: cf0yc49eb9gqoe
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090

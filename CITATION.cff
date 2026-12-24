@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the articles below."
+title: "Provenance level control for Apache Flink: code of the first article"
+type: software
+authors:
+  - family-names: Moravskyi
+    given-names: Roman
+    orcid: "https://orcid.org/0000-0002-6695-1920"
+license: Apache-2.0
+references:
+  - type: article
+    title: "Development of an Adaptive Data Provenance Control Method for Resource-Aware Real-Time Stream Processing"
+    authors:
+      - family-names: Moravskyi
+        given-names: Roman
+        orcid: "https://orcid.org/0000-0002-6695-1920"
+      - family-names: Levus
+        given-names: Yevheniya
+        orcid: "https://orcid.org/0000-0001-5109-7533"
+    journal: "Technology Audit and Production Reserves"
+    volume: 3
+    issue: "2(89)"
+    start: 60
+    end: 65
+    year: 2026
+    doi: 10.15587/2706-5448.2026.362294
+  - type: conference-paper
+    title: "Control Signal Selection for Real-Time Provenance-Granularity in Apache Flink"
+    authors:
+      - family-names: Moravskyi
+        given-names: Roman
+        orcid: "https://orcid.org/0000-0002-6695-1920"
+      - family-names: Levus
+        given-names: Yevheniya
+        orcid: "https://orcid.org/0000-0001-5109-7533"
+    collection-title: "IEEE CSIT 2026"
+    status: in-press
+    year: 2026
