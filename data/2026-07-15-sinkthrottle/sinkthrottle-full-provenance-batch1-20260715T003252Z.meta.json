@@ -1,0 +1,30 @@
+﻿{
+    "run_id":  "20260715T003252Z-thr",
+    "job_type":  "full-provenance",
+    "job_name":  "URD-full-provenance-20260715T003252Z-thr",
+    "job_id":  "8c901655fdfba5214e1185c616dd1425",
+    "throttle_mode":  "batch1",
+    "latency_ms":  400,
+    "jitter_ms":  0,
+    "direct":  false,
+    "probe_scope":  "non-terminal",
+    "sink":  "toxiproxy:9201",
+    "batch_size":  "1",
+    "sensors":  5000,
+    "rps":  15000,
+    "anomaly_share":  1,
+    "anomaly_offset_min":  0,
+    "parallelism":  8,
+    "phases_min":  {
+                       "c":  0,
+                       "b":  4,
+                       "a":  0
+                   },
+    "run_start_utc":  "2026-07-14T21:33:20.1031295Z",
+    "run_end_utc":  "2026-07-14T21:37:21.7115145Z",
+    "program_args":  "--source.bootstrap.servers kafka-broker:29092 --source.topic input.raw-sensor-reading --source.group sensor-reading-processor --processing.windows.size.seconds 60 --sink.bootstrap.servers kafka-broker:29092 --sink.topic output.sensor-anomaly-alert --sink.opensearch.hostname toxiproxy --sink.opensearch.port 9201 --sink.opensearch.batch.size 1 --sink.opensearch.batch.interval.milliseconds 1000 --sink.opensearch.aggregated-readings.index sensor-readings.aggregated --sink.opensearch.anomaly-provenance.index sensor-readings.anomaly.provenance --run.id 20260715T003252Z-thr --job.type full-provenance",
+    "dropped":  0,
+    "kafka_alerts_produced":  0,
+    "os_provenance_docs_added":  0,
+    "os_aggregated_docs_added":  25000
+}

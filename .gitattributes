@@ -1,1 +1,3 @@
 * text=auto
+# Raw measurements: Git must never change a byte, or the checksums break.
+data/** -text

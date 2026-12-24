@@ -1,0 +1,6 @@
+scenario=steady sensors=5000 rps=15000 minutes=4 anomalyOffsetMin=0 anomalyShare=1 anomalyMode=edge bootstrap=localhost:9092
+RunId=20260714T212838Z, sensors=5000, totalDuration=00:04:00, targetRPS=15000, tick=333.33 ms, anomalies=5000 (start @ 00:00:00)
+LOADDRIVER_START 2026-07-14T21:28:38.196Z
+RunId=20260714T212838Z  TotalElapsed=00:04:00.0358757  produced=3540000  dropped=0
+LOADDRIVER_END 2026-07-14T21:32:38.132Z
+LOADDRIVER_DROPPED 0

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite the articles below."
-title: "Provenance level control for Apache Flink: code of the first article"
+message: "If you use this code or data, please cite the articles below."
+title: "Provenance level control for Apache Flink: code, experiment scripts and raw data"
 type: software
 authors:
   - family-names: Moravskyi

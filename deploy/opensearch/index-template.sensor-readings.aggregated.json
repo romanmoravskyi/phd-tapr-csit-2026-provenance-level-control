@@ -1,0 +1,25 @@
+{
+  "index_patterns": ["sensor-readings.aggregated"],
+  "priority": 100,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "sensorId":          { "type": "keyword" },
+        "alertId":           { "type": "keyword" },
+        "minTimestamp":      { "type": "date", "format": "epoch_millis" },
+        "maxTimestamp":      { "type": "date", "format": "epoch_millis" },
+        "minValue":          { "type": "long" },
+        "maxValue":          { "type": "long" },
+        "averageValue":      { "type": "double" },
+        "isAnomalyDetected": { "type": "boolean" }
+      }
+    }
+  },
+  "_meta": {
+    "description": "Aggregated per-key window results emitted by AnomalyDetectionResultProcessFunction (business output, identical across provenance levels). Written by OpenSearchSinkProvider.createAnomalyDetectionResultSink. timestamps are epoch millis -> mapped as date/epoch_millis so Dashboards can use maxTimestamp as the time field."
+  }
+}

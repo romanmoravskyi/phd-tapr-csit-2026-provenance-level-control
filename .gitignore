@@ -7,6 +7,13 @@ bin/
 obj/
 TestResult*/
 
+# Python
+__pycache__/
+
+# Output of the run scripts and the figure scripts
+/results/
+/analysis/out/
+
 # IDE
 .idea/
 .vs/

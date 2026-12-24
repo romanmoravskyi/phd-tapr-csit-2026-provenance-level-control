@@ -6,7 +6,7 @@
 
     <groupId>org.romanmoravskyi</groupId>
     <artifactId>sensor-reading-anomaly-detection-job</artifactId>
-    <version>tapr-2026</version>
+    <version>csit-2026</version>
     <packaging>jar</packaging>
 
     <properties>

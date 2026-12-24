@@ -1,4 +1,3 @@
-# The project name keeps the containers and volumes of this repository apart from other stacks.
 name: provenance-level-control
 
 services:
@@ -27,7 +26,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
 
   kafka-ui:
-    # The original runs used an unpinned image; their exact version is not known.
+    # The original runs used an unpinned image, so the exact version of the runs is not known.
     image: provectuslabs/kafka-ui:v0.7.2
     container_name: level-control-kafka-ui
     ports:
@@ -120,8 +119,23 @@ services:
         state.backend.rocksdb.memory.managed: true
         state.backend.rocksdb.localdir: /data/flink/rocksdb
 
+  # Network shim on the path Flink -> OpenSearch, used ONLY by the sink-throttle experiment. A job reaches
+  # the throttled endpoint purely through existing CLI args (--sink.opensearch.hostname toxiproxy
+  # --sink.opensearch.port 9201), so every job type, including the CPU and heap controller job, can be
+  # throttled identically with no code change.
+  # Idle and inert unless deploy/Set-SinkThrottle.ps1 registers a proxy: no other service is affected.
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.9.0
+    container_name: level-control-toxiproxy
+    command: ["-host=0.0.0.0"]
+    ports:
+      - "127.0.0.1:8474:8474"    # control API (host-scriptable)
+      - "127.0.0.1:9201:9201"    # the throttled OpenSearch endpoint
+    depends_on:
+      - opensearch-node
+
   prometheus:
-    # The original runs used an unpinned image; their exact version is not known.
+    # The original runs used an unpinned image, so the exact version of the runs is not known.
     image: prom/prometheus:v2.53.1
     container_name: level-control-prometheus
     ports:

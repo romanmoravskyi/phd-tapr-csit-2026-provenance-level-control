@@ -5,6 +5,7 @@ import org.apache.flink.streaming.api.environment.LocalStreamEnvironment;
 import org.apache.flink.streaming.api.environment.StreamExecutionEnvironment;
 import org.romanmoravskyi.phd.common.helpers.EnvironmentHelper;
 import org.romanmoravskyi.phd.usecases.adaptiveprovenance.job.AdaptiveProvenanceSensorReadingAnomalyDetectionJob;
+import org.romanmoravskyi.phd.usecases.backpressureprovenance.job.BackpressureProvenanceSensorReadingAnomalyDetectionJob;
 import org.romanmoravskyi.phd.usecases.noprovenance.job.NoProvenanceSensorReadingAnomalyDetectionJob;
 import org.romanmoravskyi.phd.usecases.provenance.job.FullProvenanceSensorReadingAnomalyDetectionJob;
 import org.slf4j.Logger;
@@ -45,6 +46,7 @@ public class JobRunner {
 
         return switch (jobType) {
             case "adaptive-provenance" -> new AdaptiveProvenanceSensorReadingAnomalyDetectionJob(jobName);
+            case "backpressure-provenance" -> new BackpressureProvenanceSensorReadingAnomalyDetectionJob(jobName);
             case "full-provenance" -> new FullProvenanceSensorReadingAnomalyDetectionJob(jobName);
             case "no-provenance" -> new NoProvenanceSensorReadingAnomalyDetectionJob(jobName);
             default -> throw new IllegalArgumentException("Unknown job type: " + jobType);

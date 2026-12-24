@@ -27,7 +27,7 @@ public class ProvenanceControlSource implements Source<ProvenanceControlMessage,
 
     @Override
     public SourceReader<ProvenanceControlMessage, ProvenanceControlSourceSplit> createReader(SourceReaderContext readerContext) {
-        return new ProvenanceControlSourceReader(parameters);
+        return new ProvenanceControlSourceReader(parameters, readerContext);
     }
 
     @Override

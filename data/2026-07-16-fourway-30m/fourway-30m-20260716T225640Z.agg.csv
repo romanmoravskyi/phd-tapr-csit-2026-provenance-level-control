@@ -1,0 +1,5 @@
+﻿"job_type","reps_ok","cpu_tm_pct_mean","cpu_tm_pct_sd","cpu_jm_pct_mean","cpu_jm_pct_sd","heap_used_mb_mean","heap_used_mb_sd","throughput_rps_mean","throughput_rps_sd","bp_max_ms_mean","bp_max_ms_sd","busy_ms_mean","busy_ms_sd","prov_level_mean_mean","prov_level_mean_sd","pct_none_mean","pct_none_sd","end_consumer_lag_mean","end_consumer_lag_sd","kafka_alerts_mean","kafka_alerts_sd"
+"no-provenance","3","7.456","0.081","0.058","0.002","603.29","52.746","14300.338","12.389","0","0","17.251","6.986","NaN","NaN","NaN","NaN","146666.667","7637.626","500","866.025"
+"full-provenance","3","43.379","0.406","0.058","0.002","612.393","16.292","14316.769","9.518","0","0","235.447","1.535","NaN","NaN","NaN","NaN","116666.667","2886.751","1500","0"
+"adaptive-provenance","3","19.076","3.688","0.061","0.003","625.265","41.152","14276.536","14.345","0","0","76.351","19.469","NaN","NaN","NaN","NaN","126666.667","5773.503","1500","0"
+"backpressure-provenance","3","45.486","0.666","0.097","0.036","588.035","54.264","14300.999","13.473","0","0","236.095","1.639","2","0","0","0","113333.333","20207.259","1500","0"

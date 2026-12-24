@@ -1,6 +1,6 @@
 # PhD.Flink.Test.Common
 
-The .NET code the load test (`src/tests/PhD.Flink.Test.Integration`) builds on: the Avro model of a
+The .NET code the load generator (`src/experiments/shared/load-driver`) builds on: the Avro model of a
 raw sensor reading, the Avro serializer and deserializer for Kafka, and the topic names.
 
 ## Regenerating the Avro model

@@ -1,0 +1,2 @@
+﻿"job_type","rep","run_id","job_name","job_id","minutes","rps","sensors","start_utc","end_utc","cpu_tm_pct","cpu_jm_pct","backpressure_ms","busy_ms","idle_ms","throughput_rps","prov_level_mean","prov_switches","pct_detailed","pct_summary","pct_none","dropped","degraded"
+"adaptive-provenance","1","20260729T231432Z-r1","URD-adaptive-provenance-20260729T231432Z-r1","0dd736863a8217f951ddc1d842c8d31c","2","15000","5000","2026-07-29T20:14:55.2214885Z","2026-07-29T20:17:02.4733992Z","33.318","0.181","NaN","215.06","784.94","9594.988","1.037","4","33.3","37","29.6","0","False"

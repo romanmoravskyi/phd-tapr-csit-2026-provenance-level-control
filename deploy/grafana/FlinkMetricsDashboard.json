@@ -506,6 +506,205 @@
       ],
       "title": "Throughput (req/s)",
       "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf0uetl3bd4owd"
+      },
+      "description": "Backpressure ratio (backPressuredTimeMsPerSecond/1000) of the process-function vertex, upstream of the window. By default the backpressure controller uses the largest ratio over all non-terminal vertices, the source included. The terminal window+sinks task has no output buffers and reads ~0. The busy ratio is shown for the window vertex; the busy-time variant of the sink-throttle experiment reads it on the process-function vertex.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMax": 1,
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": { "type": "linear" },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "max": 1,
+          "min": 0,
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 } ] },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 7, "w": 24, "x": 0, "y": 24 },
+      "id": 7,
+      "options": {
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": false, "mode": "single", "sort": "none" }
+      },
+      "pluginVersion": "12.2.0",
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "flink_taskmanager_job_task_backPressuredTimeMsPerSecond{task_name=~\".*provenance_process.*\"} / 1000",
+          "legendFormat": "backpressure saturation {{task_name}}",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "editorMode": "code",
+          "expr": "flink_taskmanager_job_task_busyTimeMsPerSecond{task_name=~\".*[Ww]indow.*\"} / (flink_taskmanager_job_task_busyTimeMsPerSecond{task_name=~\".*[Ww]indow.*\"} + flink_taskmanager_job_task_idleTimeMsPerSecond{task_name=~\".*[Ww]indow.*\"})",
+          "legendFormat": "busy ratio {{task_name}}",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Saturation Ratio: backpressure (upstream) / busy (window)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf0uetl3bd4owd"
+      },
+      "description": "Raw values in ms per second. Backpressured time is shown for the process-function vertex, upstream of the window (it reads ~0 on the terminal window+sinks task); busy and idle time are shown for the window vertex.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "ms / s",
+            "axisPlacement": "auto",
+            "axisSoftMax": 1000,
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": { "type": "linear" },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 } ] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 7, "w": 24, "x": 0, "y": 31 },
+      "id": 8,
+      "options": {
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": false, "mode": "single", "sort": "none" }
+      },
+      "pluginVersion": "12.2.0",
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "flink_taskmanager_job_task_backPressuredTimeMsPerSecond{task_name=~\".*provenance_process.*\"}",
+          "legendFormat": "backPressured {{task_name}}",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "editorMode": "code",
+          "expr": "flink_taskmanager_job_task_busyTimeMsPerSecond{task_name=~\".*[Ww]indow.*\"}",
+          "legendFormat": "busy {{task_name}}",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "editorMode": "code",
+          "expr": "flink_taskmanager_job_task_idleTimeMsPerSecond{task_name=~\".*[Ww]indow.*\"}",
+          "legendFormat": "idle {{task_name}}",
+          "range": true,
+          "refId": "C"
+        }
+      ],
+      "title": "Busy / Idle (window), Backpressured (upstream)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf0uetl3bd4owd"
+      },
+      "description": "Active provenance level (gauge 'provenanceLevelScore' of the control source). 2 = DETAILED, 1 = SUMMARY, 0 = NONE.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMax": 2,
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false,
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": { "type": "linear" },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "NONE" }, "1": { "text": "SUMMARY" }, "2": { "text": "DETAILED" } } }
+          ],
+          "max": 2,
+          "min": 0,
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": 0 } ] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 38 },
+      "id": 9,
+      "options": {
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": false, "mode": "single", "sort": "none" }
+      },
+      "pluginVersion": "12.2.0",
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "max({__name__=~\".+provenanceLevelScore\"})",
+          "legendFormat": "provenance level",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Active Provenance Level",
+      "type": "timeseries"
     }
   ],
   "preload": false,

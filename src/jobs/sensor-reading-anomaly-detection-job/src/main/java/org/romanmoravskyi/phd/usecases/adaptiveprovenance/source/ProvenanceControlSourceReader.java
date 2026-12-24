@@ -3,8 +3,10 @@ package org.romanmoravskyi.phd.usecases.adaptiveprovenance.source;
 import com.sun.management.OperatingSystemMXBean;
 import org.apache.flink.api.connector.source.ReaderOutput;
 import org.apache.flink.api.connector.source.SourceReader;
+import org.apache.flink.api.connector.source.SourceReaderContext;
 import org.apache.flink.api.java.utils.ParameterTool;
 import org.apache.flink.core.io.InputStatus;
+import org.apache.flink.metrics.Gauge;
 import org.apache.flink.util.Preconditions;
 import org.romanmoravskyi.phd.provenance.ProvenanceLevel;
 import org.romanmoravskyi.phd.usecases.adaptiveprovenance.model.ProvenanceControlMessage;
@@ -40,7 +42,8 @@ public class ProvenanceControlSourceReader implements SourceReader<ProvenanceCon
 
     // state
     private volatile boolean running = true;
-    private ProvenanceLevel level = ProvenanceLevel.DETAILED;
+    // volatile: the metric reporter thread reads this through the provenanceLevelScore gauge.
+    private volatile ProvenanceLevel level = ProvenanceLevel.DETAILED;
     private int hotSummaryCnt = 0, hotNoneCnt = 0, coolCnt = 0;
 
     // metrics
@@ -57,7 +60,7 @@ public class ProvenanceControlSourceReader implements SourceReader<ProvenanceCon
 
     private volatile CompletableFuture<Void> availability = new CompletableFuture<>();
 
-    public ProvenanceControlSourceReader(ParameterTool p) {
+    public ProvenanceControlSourceReader(ParameterTool p, SourceReaderContext context) {
         if (p != null) {
             pollMs = p.getLong(K_POLL_MS);
             escalatePolls = (int) p.getLong(K_ESCALATE_POLLS);
@@ -79,8 +82,24 @@ public class ProvenanceControlSourceReader implements SourceReader<ProvenanceCon
         Preconditions.checkArgument(0.0 <= memNoneTh && memNoneTh <= 1.0, "heap.toNone ∈ [0,1]");
         Preconditions.checkArgument(memSummaryTh < memNoneTh, "heap.toSummary must be < heap.toNone");
 
+        // Export the active level as a Flink metric so Grafana/Prometheus can trace it over time.
+        // Score: DETAILED=2, SUMMARY=1, NONE=0 (higher line == more provenance retained).
+        // Observability only - nothing in the control loop reads this back.
+        if (context != null) {
+            final Gauge<Integer> levelGauge = () -> levelScore(level);
+            context.metricGroup().gauge("provenanceLevelScore", levelGauge);
+        }
+
         LOG.info("URD simple policy: poll={}ms, minHot={}, cooldown={}, cpuSummaryTh={}, cpuNoneTh={}, memSummaryTh={}, memNoneTh={}",
                 pollMs, escalatePolls, cooldownPolls, fmt(cpuSummaryTh), fmt(cpuNoneTh), fmt(memSummaryTh), fmt(memNoneTh));
+    }
+
+    private static int levelScore(ProvenanceLevel l) {
+        return switch (l) {
+            case DETAILED -> 2;
+            case SUMMARY -> 1;
+            case NONE -> 0;
+        };
     }
 
     @Override public void start() {

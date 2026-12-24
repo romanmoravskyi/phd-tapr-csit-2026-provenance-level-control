@@ -36,23 +36,32 @@ public class AnomalyDetectionResultProcessFunction extends ProcessFunction<Anoma
             value.setAlertId(alertUID);
 
             ProvenanceLevel provenanceLevel = value.getProvenanceLevel();
-            Collection<UrdTuple> detailedProvenance = null;
-            SummaryProvenance summaryProvenance = null;
 
-            switch (provenanceLevel) {
-                case DETAILED -> detailedProvenance = value.getUrdData().getAggregateListProvenance();
-                case SUMMARY -> summaryProvenance = value.getUrdData().getSummaryProvenance();
+            // Lineage is the ONLY thing the level governs. NONE => capture nothing, so no lineage document
+            // is written; DETAILED/SUMMARY => write the lineage the active strategy collected. Emitting the
+            // alert unconditionally (below) keeps the alert stream identical at every level. Between 2026-07-07
+            // and 2026-07-15 the code stopped with an error here at NONE. The code of the first article (tag
+            // tapr-2026) did not: it stored a document without provenance content.
+            if (provenanceLevel != ProvenanceLevel.NONE) {
+                Collection<UrdTuple> detailedProvenance = null;
+                SummaryProvenance summaryProvenance = null;
+                switch (provenanceLevel) {
+                    case DETAILED -> detailedProvenance = value.getUrdData().getAggregateListProvenance();
+                    case SUMMARY -> summaryProvenance = value.getUrdData().getSummaryProvenance();
+                    default -> { /* unreachable: NONE handled above */ }
+                }
+                ctx.output(
+                        OutputTags.DETAILED_PROVENANCE,
+                        new AnomalyDetectionProvenanceLog(
+                                alertUID,
+                                value.getKey(),
+                                currentTimestamp,
+                                provenanceLevel,
+                                summaryProvenance,
+                                detailedProvenance));
             }
 
-            ctx.output(
-                    OutputTags.DETAILED_PROVENANCE,
-                    new AnomalyDetectionProvenanceLog(
-                            alertUID,
-                            value.getKey(),
-                            currentTimestamp,
-                            provenanceLevel,
-                            summaryProvenance,
-                            detailedProvenance));
+            // The business output. Emitted at EVERY level, NONE included - this is the invariance guarantee.
             ctx.output(
                     OutputTags.ANOMALY_ALERT,
                     new AnomalyAlert(alertUID, value.getKey()));
