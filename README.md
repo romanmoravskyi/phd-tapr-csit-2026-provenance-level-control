@@ -283,3 +283,4 @@ The code is under the Apache License 2.0 (`LICENSE`), the files in `data/` under
 the notes in the source files.
 
 If you use this work, please cite the articles above. `CITATION.cff` has the same data for tools.
+Releases of this repository are archived on Zenodo: https://doi.org/10.5281/zenodo.25597073
