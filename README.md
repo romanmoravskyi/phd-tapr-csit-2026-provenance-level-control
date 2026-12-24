@@ -45,12 +45,13 @@ library, [phd-urd](https://github.com/romanmoravskyi/phd-urd). The copy here, in
 ## Get the code
 
 ```
-git clone <address of this repository>
+git clone https://github.com/romanmoravskyi/phd-tapr-csit-2026-provenance-level-control.git
+cd phd-tapr-csit-2026-provenance-level-control
 ```
 
 On Windows some paths are too long for Git with default settings. The longest path inside the repository
-has 178 characters. Clone with `git clone -c core.longpaths=true <address>`, then run
-`git config core.longpaths true` in the clone.
+has 178 characters. Add `-c core.longpaths=true` after `git clone`, then run `git config core.longpaths true`
+in the clone.
 
 ## Check the numbers without Docker
 
