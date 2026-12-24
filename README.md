@@ -1,5 +1,7 @@
 # Provenance level control for Apache Flink
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25597073.svg)](https://doi.org/10.5281/zenodo.25597073)
+
 Code, experiment scripts and raw data of a method that changes the detail of data provenance while
 a stream-processing job runs. A controller watches a load signal and switches between three levels
 without restarting the job. The results of the job stay the same; only the recorded provenance changes.
